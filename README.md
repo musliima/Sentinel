@@ -1,4 +1,4 @@
-\# 🛡️ Sentinel - Security Detection Pipeline
+﻿# 🛡️ Sentinel - Security Detection Pipeline
 
 
 
@@ -10,30 +10,30 @@ I started this project to get more hands-on experience with security monitoring,
 
 
 
-\## Dashboard
+## Dashboard
 
 
 
-!\[Sentinel Dashboard](docs/dashboard.png)
+![Sentinel Dashboard](docs/dashboard.png)
 
 
 
-\### Detection Rules
+### Detection Rules
 
 
 
-!\[Detection Rules](docs/detection\_rules.png)
+![Detection Rules](docs/detection_rules.png)
 
 
 
-\### Detected Events
+### Detected Events
 
 
 
-!\[Detected Events](docs/events.png)
+![Detected Events](docs/events.png)
 
 
-\## Results
+## Results
 
 
 
@@ -57,7 +57,7 @@ I first tested Sentinel with a small synthetic dataset and a recorded Windows ev
 
 
 
-\### Severity Breakdown
+### Severity Breakdown
 
 
 
@@ -81,29 +81,29 @@ These numbers represent detection matches, not confirmed attacks.
 
 
 
-\## What Sentinel Can Do
+## What Sentinel Can Do
 
 
 
-\- Analyse Windows EVTX and JSONL logs
+- Analyse Windows EVTX and JSONL logs
 
-\- Detect security events using Sigma rules
+- Detect security events using Sigma rules
 
-\- Generate JSON alerts
+- Generate JSON alerts
 
-\- Convert detection results into CSV reports
+- Convert detection results into CSV reports
 
-\- Visualize results in an HTML dashboard
+- Visualize results in an HTML dashboard
 
-\- Classify detections by severity
+- Classify detections by severity
 
-\- Validate detection outputs with automated tests
+- Validate detection outputs with automated tests
 
-\- Work completely offline after setup
+- Work completely offline after setup
 
 
 
-\## How It Works
+## How It Works
 
 
 
@@ -111,43 +111,43 @@ These numbers represent detection matches, not confirmed attacks.
 
 flowchart LR
 
-&#x20;   A\[Event Logs] --> B\[Zircolite]
+&#x20;   A[Event Logs] --> B[Zircolite]
 
-&#x20;   C\[Sigma Rules] --> B
+&#x20;   C[Sigma Rules] --> B
 
-&#x20;   B --> D\[JSON Alerts]
+&#x20;   B --> D[JSON Alerts]
 
-&#x20;   D --> E\[Python]
+&#x20;   D --> E[Python]
 
-&#x20;   E --> F\[CSV Report]
+&#x20;   E --> F[CSV Report]
 
-&#x20;   F --> G\[Dashboard]
+&#x20;   F --> G[Dashboard]
 
 ```
 
 
 
-\## Tech Stack
+## Tech Stack
 
 
 
-\- Python
+- Python
 
-\- Zircolite
+- Zircolite
 
-\- Sigma
+- Sigma
 
-\- SQLite
+- SQLite
 
-\- HTML \& CSS
+- HTML \& CSS
 
-\- PowerShell
+- PowerShell
 
-\- Git
+- Git
 
 
 
-\## Custom Detection Rules
+## Custom Detection Rules
 
 
 
@@ -171,7 +171,7 @@ For broader testing, I also used Zircolite's precompiled Windows rule collection
 
 
 
-\## Project Structure
+## Project Structure
 
 
 
@@ -201,7 +201,7 @@ Sentinel/
 
 ├── tests/
 
-│   └── test\_sentinel.py
+│   └── test_sentinel.py
 
 ├── docs/
 
@@ -215,25 +215,25 @@ Sentinel/
 
 
 
-\## Getting Started
+## Getting Started
 
 
 
-\### Requirements
+### Requirements
 
 
 
-\- Windows
+- Windows
 
-\- Python 3.12
+- Python 3.12
 
-\- Git
+- Git
 
-\- Zircolite 4.10.2
+- Zircolite 4.10.2
 
 
 
-\### 1. Set up the environment
+### 1. Set up the environment
 
 
 
@@ -241,7 +241,7 @@ Sentinel/
 
 python -m venv .venv
 
-.\\.venv\\Scripts\\Activate.ps1
+.\.venv\\Scripts\\Activate.ps1
 
 ```
 
@@ -251,15 +251,15 @@ No additional Python packages are required.
 
 
 
-\### 2. Download Zircolite
+### 2. Download Zircolite
 
 
 
-Download the Windows release from the \[Zircolite repository](https://github.com/wagga40/Zircolite/releases) and extract it into `tools/zircolite/`.
+Download the Windows release from the [Zircolite repository](https://github.com/wagga40/Zircolite/releases) and extract it into `tools/zircolite/`.
 
 
 
-\### 3. Download the datasets
+### 3. Download the datasets
 
 
 
@@ -271,11 +271,11 @@ git clone --depth 1 https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES.git tools
 
 
 
-Create the `datasets/real/` directory and copy `Network\_Service\_Guest\_added\_to\_admins\_4732.evtx` from the downloaded Persistence folder into it as `groups.evtx`.
+Create the `datasets/real/` directory and copy `Network_Service_Guest_added_to_admins_4732.evtx` from the downloaded Persistence folder into it as `groups.evtx`.
 
 
 
-\### 4. Run custom detections
+### 4. Run custom detections
 
 
 
@@ -295,7 +295,7 @@ python scripts/run.py datasets/real/groups.evtx rules/admin.yml
 
 
 
-\### 5. Run a larger security scan
+### 5. Run a larger security scan
 
 
 
@@ -305,7 +305,7 @@ cd tools/zircolite
 
 
 
-.\\Zircolite.exe -e ../evtx-samples -r rules/rules\_windows\_merged.json -o ../../results/full\_alerts.json -P --working-db disk
+.\\Zircolite.exe -e ../evtx-samples -r rules/rules_windows_merged.json -o ../../results/full_alerts.json -P --working-db disk
 
 
 
@@ -315,7 +315,7 @@ cd ../..
 
 
 
-\### 6. Generate the report and dashboard
+### 6. Generate the report and dashboard
 
 
 
@@ -331,7 +331,7 @@ start results/dashboard.html
 
 
 
-\### 7. Run tests
+### 7. Run tests
 
 
 
@@ -347,7 +347,7 @@ python -m unittest discover -s tests -v
 
 
 
-\## Limitations
+## Limitations
 
 
 
@@ -359,15 +359,15 @@ Multiple rules can match the same event and legitimate activity can also trigger
 
 
 
-\## Resources
+## Resources
 
 
 
-\- \[Zircolite](https://github.com/wagga40/Zircolite)
+- [Zircolite](https://github.com/wagga40/Zircolite)
 
-\- \[SigmaHQ](https://github.com/SigmaHQ/sigma)
+- [SigmaHQ](https://github.com/SigmaHQ/sigma)
 
-\- \[EVTX Attack Samples](https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES)
+- [EVTX Attack Samples](https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES)
 
 
 
@@ -375,9 +375,10 @@ The extended detection rules and recorded datasets come from the open-source pro
 
 
 
-\## Author
+## Author
 
 
 
-\*\*Muslima Shamsiddinova\*\*
+**Muslima Shamsiddinova**
+
 
