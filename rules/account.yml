@@ -1,0 +1,21 @@
+title: Windows User Account Creation
+id: 8e41d523-7b29-4e81-9c32-21d86a3e4011
+status: experimental
+description: Identifies Windows user account creation events.
+author: Muslima
+date: 2026-12-08
+
+logsource:
+    product: windows
+    service: security
+
+detection:
+    selection:
+        EventID: 4720
+    condition: selection
+
+falsepositives:
+    - Legitimate account provisioning
+    - Authorised administrative activity
+
+level: low

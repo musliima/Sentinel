@@ -1,0 +1,21 @@
+title: Windows Failed Logon
+id: 54b29c71-7d83-4a65-9f12-83b5e29c4016
+status: experimental
+description: Detects failed Windows logon attempts.
+author: Muslima
+date: 2026-12-08
+
+logsource:
+    product: windows
+    service: security
+
+detection:
+    selection:
+        EventID: 4625
+    condition: selection
+
+falsepositives:
+    - Incorrect passwords
+    - Expired credentials
+
+level: low

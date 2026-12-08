@@ -1,0 +1,22 @@
+title: Local Administrators Group Membership Change
+id: b728d4a1-9f32-4c65-8e21-73a6b9d50214
+status: experimental
+description: Detects accounts added to the local Administrators group.
+author: Muslima
+date: 2026-12-08
+
+logsource:
+    product: windows
+    service: security
+
+detection:
+    selection:
+        EventID: 4732
+        TargetSid: 'S-1-5-32-544'
+    condition: selection
+
+falsepositives:
+    - Authorised administrator provisioning
+    - IT maintenance
+
+level: medium
