@@ -4,9 +4,9 @@
 
 Sentinel is a cybersecurity project that detects suspicious activity in Windows event logs using Python, Sigma rules and Zircolite.
 
+I started this project to get more hands-on experience with security monitoring and log analysis, and to better understand how detection systems work.
 
-
-I started this project to get more hands-on experience with security monitoring, detection engineering and log analysis, and to better understand how detection systems work.
+After testing Sentinel on public datasets, I decided to scan my own Windows laptop and unexpectedly discovered 9 high severity alerts related to anonymous network logons. This led me to investigate the activity further and that is how Sentinel can also be used for personal security analysis.
 
 
 
